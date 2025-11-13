@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freshman and Remedial Registration Placement</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background: #f8f8f8;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-logo {
+            height: 50px;
+            width: auto;
+        }
+
+        .header-logo:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+        }
+        
+        .university-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #0056b3;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .directorate-name {
+            font-size: 14px;
+            color: #2d7d3a;
+            font-weight: bold;
+            margin-top: 2px;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        nav a:hover {
+            background: #007bff;
+            color: white;
+        }
+
+        .nav-button {
+            background: linear-gradient(to bottom, #007bff, #0056b3);
+            color: white;
+            border-radius: 5px;
+        }
+
+        .nav-button:hover {
+            background: linear-gradient(to bottom, #0056b3, #003d82);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #007bff;
+            cursor: pointer;
+        }
+
+        /* Enhanced background with depth */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+                url('https://i.ibb.co/XZf96YVW/Jijiga-University.webp') no-repeat center center;
+            background-size: cover;
+            /* Depth enhancement filters */
+            filter: brightness(0.9) contrast(1.15) saturate(1.1);
+            z-index: -2;
+        }
+
+        /* Additional depth layers */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                /* Subtle vignette effect */
+                radial-gradient(ellipse at center, rgba(0,0,0,0) 0%, rgba(0,0,0,0.3) 100%),
+                /* Subtle light spots */
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            width: 100%;
+            max-width: 500px;
+            margin: auto;
+            padding: 25px 20px;
+            border-radius: 15px;
+            /* Enhanced shadow for depth perception */
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.3),
+                0 0 60px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            text-align: center;
+            position: relative;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Subtle inner shadow for more depth */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border-radius: 8px;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .logo {
+            display: block;
+            margin: 0 auto 15px;
+            width: auto;
+            height: 100px;
+            max-width: 80%;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+        }
+        
+        /* Optional: Add hover effect to logo */
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Welcome Note Styles */
+        .welcome-note {
+            background: linear-gradient(135deg, #e8f4ff, #d1e9ff);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #007bff;
+            text-align: left;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .welcome-title {
+            color: #0056b3;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 8px;
+            text-align: center;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .welcome-text {
+            color: #333;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 5px;
+            font-family: "Times New Roman", Times, serif;
+        }
+               
+        h1 {
+            text-align: center;
+            color: blue;
+            margin-bottom: 5px;
+            font-size: 22px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            font-family: "Times New Roman", Times, serif;
+            line-height: 1.2;
+        }
+        
+        h2 {
+            text-align: center;
+            color: green;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 16px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            font-family: "Times New Roman", Times, serif;
+            line-height: 1.2;
+        }
+        
+        .pink {
+            text-align: center;
+            color: deeppink;
+            font-weight: bold;
+            margin: 10px 0;
+            font-size: 15px;
+            line-height: 1.3;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            font-family: "Times New Roman", Times, serif;
+        }
+        
+        .field-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 120px;
+            text-align: left;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 16px;
+            box-shadow: 
+                inset 0 2px 4px rgba(0, 0, 0, 0.1),
+                0 1px 0 rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 
+                inset 0 2px 6px rgba(0, 123, 255, 0.2),
+                0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+        
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(to bottom, #007bff, #0056b3);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-family: "Times New Roman", Times, serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 4px 8px rgba(0, 123, 255, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 6px 12px rgba(0, 123, 255, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button:disabled {
+            background: linear-gradient(to bottom, #cccccc, #aaaaaa);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .red {
+            color: red;
+            font-weight: bold;
+            font-family: "Times New Roman", Times, serif;
+        }
+        
+        .green {
+            color: green;
+            font-weight: bold;
+            font-family: "Times New Roman", Times, serif;
+        }
+        
+        #result {
+            margin-top: 20px;
+            text-align: left;
+            padding: 15px;
+            background: rgba(249, 249, 249, 0.8);
+            border-radius: 10px;
+            border-left: 4px solid #007bff;
+            box-shadow: 
+                inset 0 0 10px rgba(0, 0, 0, 0.05),
+                0 2px 8px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(3px);
+            font-family: "Times New Roman", Times, serif;
+        }
+        
+        .result-item {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ddd;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        /* Dormitory Information Box */
+        #dormitory-info {
+            margin-top: 20px;
+            text-align: left;
+            padding: 15px;
+            background: linear-gradient(135deg, #e6f7ff, #cceeff);
+            border-radius: 10px;
+            border-left: 4px solid #0099cc;
+            box-shadow: 
+                inset 0 0 10px rgba(0, 0, 0, 0.05),
+                0 2px 8px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(3px);
+            font-family: "Times New Roman", Times, serif;
+            display: none;
+        }
+        
+        .dormitory-title {
+            text-align: center;
+            font-weight: bold;
+            color: #006699;
+            margin-bottom: 10px;
+            font-size: 16px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            font-family: "Times New Roman", Times, serif;
+        }
+        
+        .dormitory-item {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #99ccff;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .dormitory-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .dormitory-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 120px;
+            text-align: left;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
+            color: #006699;
+        }
+        
+        .footer {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #666;
+            text-align: center;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+            font-family: "Times New Roman", Times, serif;
+            line-height: 1.4;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 15px 0;
+            color: #007bff;
+            font-weight: bold;
+            font-family: "Times New Roman", Times, serif;
+        }
+        
+        .instructions {
+            font-size: 14px;
+            color: #666;
+            margin: 15px 0;
+            text-align: center;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+            font-family: "Times New Roman", Times, serif;
+            line-height: 1.4;
+        }
+
+        /* Social Media Icons */
+        .social-media {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            font-size: 18px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-icon.facebook {
+            background: linear-gradient(135deg, #3b5998, #2d4373);
+        }
+
+        .social-icon.twitter {
+            background: linear-gradient(135deg, #1da1f2, #0d8bd9);
+        }
+
+        .social-icon.instagram {
+            background: linear-gradient(135deg, #e4405f, #c13584);
+        }
+
+        .social-icon.youtube {
+            background: linear-gradient(135deg, #cd201f, #a11715);
+        }
+
+        .social-icon.telegram {
+            background: linear-gradient(135deg, #0088cc, #006699);
+        }
+
+        .social-icon.linkedin {
+            background: linear-gradient(135deg, #0077b5, #005885);
+        }
+
+        .social-icon.x-twitter {
+            background: linear-gradient(135deg, #000000, #333333);
+        }
+
+        .social-text {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
+            font-weight: bold;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        /* Site Footer Styles */
+        .site-footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section {
+            margin-bottom: 15px;
+        }
+
+        .footer-title {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 5px;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .footer-info {
+            margin-bottom: 5px;
+            font-size: 14px;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .copyright {
+            font-size: 12px;
+            margin-top: 15px;
+            color: #ccc;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        /* Mobile-specific adjustments */
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 15px;
+            }
+            
+            .header-container {
+                flex-wrap: wrap;
+                position: relative;
+            }
+            
+            .logo-container {
+                flex: 1;
+            }
+            
+            .university-name {
+                font-size: 16px;
+            }
+            
+            .directorate-name {
+                font-size: 12px;
+            }
+            
+            .header-logo {
+                height: 40px;
+            }
+            
+            nav {
+                position: absolute;
+                top: 100%;
+                right: 0;
+                width: auto;
+            }
+            
+            nav ul {
+                display: none;
+                flex-direction: column;
+                background: rgba(255, 255, 255, 0.98);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                padding: 10px;
+                gap: 8px;
+                backdrop-filter: blur(10px);
+                border-radius: 5px;
+                min-width: 150px;
+                animation: slideInRight 0.3s ease-out;
+            }
+            
+            @keyframes slideInRight {
+                from {
+                    opacity: 0;
+                    transform: translateX(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav a {
+                display: block;
+                padding: 10px 12px;
+                text-align: center;
+                border-radius: 5px;
+                background: rgba(0, 123, 255, 0.05);
+                font-size: 14px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .main-content {
+                padding: 15px;
+            }
+
+            .welcome-note {
+                padding: 12px;
+                margin: 12px 0;
+            }
+
+            .welcome-title {
+                font-size: 15px;
+            }
+
+            .welcome-text {
+                font-size: 13px;
+            }
+            
+            /* Improved heading spacing for mobile */
+            h1 {
+                font-size: 20px;
+                margin-bottom: 3px;
+            }
+            
+            h2 {
+                font-size: 15px;
+                margin-bottom: 3px;
+            }
+            
+            .pink {
+                font-size: 14px;
+                margin: 8px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0;
+            }
+            
+            .card {
+                padding: 20px 15px;
+                border-radius: 12px;
+            }
+            
+            .logo {
+                height: 80px;
+                margin-bottom: 10px;
+            }
+
+            .welcome-note {
+                padding: 10px;
+                margin: 10px 0;
+            }
+
+            .welcome-title {
+                font-size: 14px;
+            }
+
+            .welcome-text {
+                font-size: 12px;
+            }
+            
+            h1 {
+                font-size: 18px;
+            }
+            
+            h2 {
+                font-size: 14px;
+            }
+            
+            .pink {
+                font-size: 13px;
+                margin: 6px 0;
+            }
+            
+            .field-label {
+                width: 110px;
+                font-size: 13px;
+            }
+            
+            input[type="text"] {
+                padding: 12px;
+                font-size: 15px;
+            }
+            
+            button {
+                padding: 12px;
+                font-size: 16px;
+            }
+            
+            #result {
+                padding: 12px;
+            }
+            
+            .result-item {
+                font-size: 13px;
+            }
+            
+            #dormitory-info {
+                padding: 12px;
+            }
+            
+            .dormitory-item {
+                font-size: 13px;
+            }
+            
+            .footer {
+                font-size: 12px;
+            }
+            
+            .instructions {
+                font-size: 13px;
+            }
+
+            .social-media {
+                gap: 12px;
+                margin-top: 20px;
+            }
+
+            .social-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+
+            .social-text {
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .card {
+                padding: 15px 10px;
+            }
+            
+            .logo {
+                height: 70px;
+            }
+
+            .welcome-note {
+                padding: 8px;
+            }
+
+            .welcome-title {
+                font-size: 13px;
+            }
+
+            .welcome-text {
+                font-size: 11px;
+            }
+            
+            h1 {
+                font-size: 17px;
+                margin-bottom: 2px;
+            }
+            
+            h2 {
+                font-size: 13px;
+                margin-bottom: 2px;
+            }
+            
+            .pink {
+                font-size: 12px;
+                margin: 5px 0;
+            }
+            
+            .field-label {
+                width: 100px;
+            }
+            
+            .dormitory-label {
+                width: 100px;
+            }
+
+            .social-media {
+                gap: 10px;
+            }
+
+            .social-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 14px;
+            }
+            
+            .university-name {
+                font-size: 14px;
+            }
+            
+            .directorate-name {
+                font-size: 11px;
+            }
+            
+            .header-logo {
+                height: 35px;
+            }
+        }
+
+        /* ===== ADMIN SYSTEM STYLES ===== */
+        .admin-access-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .admin-access-btn:hover {
+            background: #218838;
+            transform: scale(1.1);
+        }
+
+        .admin-login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+        }
+
+        .admin-login-content {
+            background: white;
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .admin-login-content h2 {
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+
+        .admin-login-content input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .admin-login-content button {
+            margin: 10px 5px;
+            width: auto;
+            padding: 10px 20px;
+        }
+
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .admin-content {
+            background: white;
+            margin: 20px auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 95%;
+            max-width: 1200px;
+            min-height: 90vh;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #007bff;
+        }
+
+        .admin-title {
+            color: #007bff;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .admin-close {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .admin-close:hover {
+            background: #c82333;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .admin-tab {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .admin-tab.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        .admin-tab:hover {
+            background: #e9ecef;
+        }
+
+        .admin-tab.active:hover {
+            background: #0056b3;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .admin-form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #007bff;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .data-table th {
+            background: #007bff;
+            color: white;
+            font-weight: bold;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #007bff;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .file-upload {
+            border: 2px dashed #007bff;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            background: #f8f9fa;
+        }
+
+        .report-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .report-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .report-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Date input styling */
+        .date-input-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .date-input-group input[type="date"] {
+            flex: 1;
+        }
+
+        .date-input-group .btn {
+            width: auto;
+            padding: 10px 15px;
+        }
+
+        @media (max-width: 768px) {
+            .admin-content {
+                margin: 10px auto;
+                padding: 15px;
+            }
+            
+            .admin-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .admin-tabs {
+                flex-direction: column;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="admin-login-modal">
+        <div class="admin-login-content">
+            <h2>Admin Login</h2>
+            <input type="text" id="adminUsername" placeholder="Username">
+            <input type="password" id="adminPassword" placeholder="Password">
+            <button class="btn btn-primary" onclick="adminLogin()">Login</button>
+            <button class="btn btn-danger" onclick="hideAdminLogin()">Cancel</button>
+            <div id="adminLoginError" style="color: red; margin-top: 10px;"></div>
+        </div>
+    </div>
+
+    <!-- Admin Access Button -->
+    <button class="admin-access-btn" onclick="showAdminLogin()" title="Admin Panel">
+        <i class="fas fa-cog"></i>
+    </button>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-panel">
+        <div class="admin-content">
+            <div class="admin-header">
+                <h1 class="admin-title">Jigjiga University - Admin Panel</h1>
+                <button class="admin-close" onclick="adminLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="admin-tabs">
+                <div class="admin-tab active" onclick="showTab('dashboard')">Dashboard</div>
+                <div class="admin-tab" onclick="showTab('studentManagement')">Student Management</div>
+                <div class="admin-tab" onclick="showTab('dataUpload')">Data Upload</div>
+                <div class="admin-tab" onclick="showTab('reports')">Reports</div>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <h2>System Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalStudents">0</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="maleStudents">0</div>
+                        <div class="stat-label">Male Students</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="femaleStudents">0</div>
+                        <div class="stat-label">Female Students</div>
+                    </div>
+                </div>
+
+                <h3>Quick Actions</h3>
+                <div>
+                    <button class="btn btn-primary" onclick="showTab('studentManagement')">
+                        <i class="fas fa-users"></i> Manage Students
+                    </button>
+                    <button class="btn btn-success" onclick="showTab('dataUpload')">
+                        <i class="fas fa-upload"></i> Upload Data
+                    </button>
+                </div>
+
+                <!-- Debug Tools -->
+                <div class="admin-form">
+                    <h3>Debug Tools</h3>
+                    <button class="btn btn-warning" onclick="debugStudentData()">
+                        <i class="fas fa-bug"></i> Debug Student Data
+                    </button>
+                    <p style="font-size: 12px; color: #666;">Check what data is actually stored</p>
+                </div>
+            </div>
+
+            <!-- Student Management Tab -->
+            <div id="studentManagement" class="tab-content">
+                <h2>Student Management</h2>
+                
+                <div class="admin-form">
+                    <h3>Add/Edit Student</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Admission Number *</label>
+                            <input type="text" id="adminAdmissionNo" placeholder=" ">
+                        </div>
+                        <div class="form-group">
+                            <label>Student ID</label>
+                            <input type="text" id="adminStudentId" placeholder=" ">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="adminStudentName" placeholder=" ">
+                        </div>
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select id="adminGender">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Stream</label>
+                            <select id="adminStream">
+                                <option value="">Select Stream</option>
+                                <option value="Natural Science">Natural Science</option>
+                                <option value="Social Science">Social Science</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Registration Date</label>
+                            <div class="date-input-group">
+                                <input type="date" id="adminRegDateCalendar">
+                                <span style="margin: 0 10px;">OR</span>
+                                <input type="text" id="adminRegDate" placeholder="e.g., October 23-24, 2025">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Registration Building</label>
+                            <input type="text" id="adminBuilding" placeholder=" ">
+                        </div>
+                        <div class="form-group">
+                            <label>Registration Window</label>
+                            <input type="text" id="adminWindow" placeholder=" ">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Dormitory Building</label>
+                            <input type="text" id="adminDormBuilding" placeholder=" ">
+                        </div>
+                        <div class="form-group">
+                            <label>Room Number</label>
+                            <input type="text" id="adminRoom" placeholder=" ">
+                        </div>
+                        <div class="form-group">
+                            <label>Bed Number</label>
+                            <input type="text" id="adminBed" placeholder=" ">
+                        </div>
+                    </div>
+                    <button class="btn btn-success" onclick="addOrUpdateStudent()">
+                        <i class="fas fa-save"></i> Save Student
+                    </button>
+                    <button class="btn btn-danger" onclick="clearStudentForm()">
+                        <i class="fas fa-times"></i> Clear Form
+                    </button>
+                </div>
+
+                <h3>Student Records</h3>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Admission No</th>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Gender</th>
+                                <th>Stream</th>
+                                <th>Registration Date</th>
+                                <th>Building</th>
+                                <th>Window</th>
+                                <th>Dorm Building</th>
+                                <th>Room</th>
+                                <th>Bed</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                            <!-- Student data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Data Upload Tab -->
+            <div id="dataUpload" class="tab-content">
+                <h2>Data Upload & Management</h2>
+                
+                <div class="file-upload">
+                    <h3>Upload CSV File</h3>
+                    <p>Upload a CSV file to update student records in bulk</p>
+                    <input type="file" id="csvFile" accept=".csv">
+                    <br>
+                    <button class="btn btn-primary" onclick="uploadCSV()">
+                        <i class="fas fa-upload"></i> Upload CSV
+                    </button>
+                </div>
+
+                <div class="admin-form">
+                    <h3>Export Data</h3>
+                    <p>Export current student data to CSV file</p>
+                    <button class="btn btn-success" onclick="exportToCSV()">
+                        <i class="fas fa-download"></i> Export to CSV
+                    </button>
+                </div>
+
+                <div class="admin-form">
+                    <h3>Data Management</h3>
+                    <p>Clear all uploaded student data</p>
+                    <button class="btn btn-danger" onclick="clearAllData()">
+                        <i class="fas fa-trash"></i> Clear All Data
+                    </button>
+                    <p style="color: #dc3545; font-size: 12px; margin-top: 10px;">
+                        <i class="fas fa-exclamation-triangle"></i> Warning: This will permanently delete all student records!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reports" class="tab-content">
+                <h2>Reports & Analytics</h2>
+                
+                <div class="report-options">
+                    <div class="report-card" onclick="generateReport('gender')">
+                        <h4><i class="fas fa-venus-mars"></i> Gender Distribution</h4>
+                        <p>Male/Female student ratios</p>
+                    </div>
+                    <div class="report-card" onclick="generateReport('stream')">
+                        <h4><i class="fas fa-graduation-cap"></i> Stream Analysis</h4>
+                        <p>Student distribution by stream</p>
+                    </div>
+                </div>
+
+                <div id="reportOutput" class="admin-form">
+                    <h3>Report Output</h3>
+                    <div id="reportContent">
+                        <p>Select a report type to generate output...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Your Original Content - Completely Unchanged -->
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <img src="https://i.ibb.co/0j2mgMBp/JJU-LOGO.png" alt="Jigjiga University Logo" class="header-logo" />
+                <div>
+                    <div class="university-name">Jigjiga University</div>
+                    <div class="directorate-name">Registrar and Alumni Directorate</div>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#" onclick="scrollToTop()">Home</a></li>
+                    <li><a href="#" onclick="scrollToAbout()">About Us</a></li>
+                    <li><a href="#" class="nav-button">Login</a></li>
+                    <li><a href="#" class="nav-button">Sign Up</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <div class="card">
+            <img src="https://i.ibb.co/0j2mgMBp/JJU-LOGO.png" alt="Jigjiga University Logo" class="logo" />
+            <h1>Jigjiga University</h1>
+            <h2>Registrar and Alumni Directorate</h2>
+            <div class="pink">Freshman and Remedial Registration Placement</div>
+
+            <!-- Welcome Note Added Here -->
+            <div class="welcome-note">
+                <div class="welcome-title">Welcome to Jigjiga University!</div>
+                <div class="welcome-text">We are delighted to welcome the 2018 Academic Year's New Freshman and Remedial Students to our academic community.</div>
+                <div class="welcome-text">This portal allows you to check your registration placement and dormitory assignment using your Grade 12 admission number.</div>
+                <div class="welcome-text">Please verify your details carefully to ensure a smooth registration process.</div>
+            </div>
+
+            <div class="instructions">Enter your admission number to find your registration window.</div>
+            
+            <input type="text" id="usernameInput" placeholder="Enter your admission number here." />
+            <button id="searchButton" onclick="searchStudent()">Search</button>
+            
+            <div class="loading" id="loadingIndicator">Searching for student information...</div>
+
+            <div id="result"></div>
+            
+            <!-- Dormitory Information Box -->
+            <div id="dormitory-info">
+                <div class="dormitory-title">Dormitory Information</div>
+                <div class="dormitory-item"><span class="dormitory-label">Dormitory Building:</span> <span id="dorm-building">Not assigned</span></div>
+                <div class="dormitory-item"><span class="dormitory-label">Room Number:</span> <span id="dorm-room">Not assigned</span></div>
+                <div class="dormitory-item"><span class="dormitory-label">Bed Number:</span> <span id="dorm-bed">Not assigned</span></div>
+            </div>
+            
+            <div class="footer">
+                For assistance, contact the Registrar and Alumni Directorate.
+            </div>
+
+            <!-- Social Media Icons Section -->
+            <div class="social-text">Follow us on social media</div>
+            <div class="social-media">
+                <a href="https://web.facebook.com/jigjigauniveth" class="social-icon facebook" target="_blank">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.linkedin.com/company/jigjiga-university1/posts/?feedView=all" class="social-icon linkedin" target="_blank">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://t.me/jigjigauniveth" class="social-icon telegram" target="_blank">
+                    <i class="fab fa-telegram-plane"></i>
+                </a>
+                <a href="https://x.com/jigjigauniveth?t=jhQh0TZoS9m9QhtGPJSqYw&s=35" class="social-icon x-twitter" target="_blank">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Site Footer -->
+    <footer class="site-footer" id="siteFooter">
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="footer-title">Registrar and Alumni Directorate</div>
+                <div class="footer-info">Jigjiga University</div>
+                <div class="footer-info">Jigjiga, Ethiopia</div>
+                <div class="footer-info">Email: regi@jju.edu.et</div>
+            </div>
+            
+            <div class="copyright">
+                &copy; <span id="currentYear"></span> Jigjiga University. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== ADMIN AUTHENTICATION =====
+        const adminCredentials = {
+            username: "admin",
+            password: "admin123"
+        };
+
+        let currentAdmin = null;
+        let studentData = [];
+
+        function showAdminLogin() {
+            document.getElementById('adminLoginModal').style.display = 'block';
+        }
+
+        function hideAdminLogin() {
+            document.getElementById('adminLoginModal').style.display = 'none';
+            document.getElementById('adminLoginError').textContent = '';
+        }
+
+        function adminLogin() {
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            const errorElement = document.getElementById('adminLoginError');
+
+            if (username === adminCredentials.username && password === adminCredentials.password) {
+                currentAdmin = username;
+                hideAdminLogin();
+                showAdminPanel();
+            } else {
+                errorElement.textContent = 'Invalid username or password!';
+            }
+        }
+
+        function adminLogout() {
+            currentAdmin = null;
+            hideAdminPanel();
+        }
+
+        function showAdminPanel() {
+            document.getElementById('adminPanel').style.display = 'block';
+            loadStudentData();
+            updateDashboard();
+        }
+
+        function hideAdminPanel() {
+            document.getElementById('adminPanel').style.display = 'none';
+        }
+
+        // ===== ADMIN SYSTEM FUNCTIONS =====
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function loadStudentData() {
+            const savedData = localStorage.getItem('studentData');
+            if (savedData) {
+                studentData = JSON.parse(savedData);
+            } else {
+                // Initialize with sample data
+                studentData = [
+                    {
+                        admissionNumber: "7898156",
+                        studentId: "JJUUGRE181556",
+                        name: "Bie Chuol Koryom",
+                        gender: "Male",
+                        stream: "Natural Science",
+                        registrationDate: "October 23-24, 2025",
+                        building: "Main Registrar",
+                        roomORwindow: "Window 4",
+                        dormBuilding: "Block-25",
+                        dormRoom: "3",
+                        dormBed: "1"
+                    },
+                    {
+                        admissionNumber: "7425675",
+                        studentId: "JJUUGRE181557",
+                        name: "Buay Tung Tuit Tuit",
+                        gender: "Male",
+                        stream: "Natural Science",
+                        registrationDate: "October 23-24, 2025",
+                        building: "Main Registrar",
+                        roomORwindow: "Window 5",
+                        dormBuilding: "Block-25",
+                        dormRoom: "3",
+                        dormBed: "2"
+                    }
+                ];
+                saveStudentData();
+            }
+            updateStudentTable();
+        }
+
+        function saveStudentData() {
+            localStorage.setItem('studentData', JSON.stringify(studentData));
+        }
+
+        function updateDashboard() {
+            document.getElementById('totalStudents').textContent = studentData.length;
+            document.getElementById('maleStudents').textContent = studentData.filter(s => s.gender === 'Male').length;
+            document.getElementById('femaleStudents').textContent = studentData.filter(s => s.gender === 'Female').length;
+        }
+
+        function updateStudentTable() {
+            const tbody = document.getElementById('studentTableBody');
+            tbody.innerHTML = '';
+            
+            studentData.forEach((student, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${student.admissionNumber}</td>
+                    <td>${student.studentId}</td>
+                    <td>${student.name}</td>
+                    <td>${student.gender}</td>
+                    <td>${student.stream}</td>
+                    <td>${student.registrationDate}</td>
+                    <td>${student.building}</td>
+                    <td>${student.roomORwindow}</td>
+                    <td>${student.dormBuilding}</td>
+                    <td>${student.dormRoom}</td>
+                    <td>${student.dormBed}</td>
+                    <td>
+                        <button class="btn btn-primary" onclick="editStudent(${index})">Edit</button>
+                        <button class="btn btn-danger" onclick="deleteStudent(${index})">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function addOrUpdateStudent() {
+            const admissionNo = document.getElementById('adminAdmissionNo').value;
+            const studentId = document.getElementById('adminStudentId').value;
+            const name = document.getElementById('adminStudentName').value;
+            const gender = document.getElementById('adminGender').value;
+            const stream = document.getElementById('adminStream').value;
+            
+            // Get registration date from either calendar or text input
+            const calendarDate = document.getElementById('adminRegDateCalendar').value;
+            const textDate = document.getElementById('adminRegDate').value;
+            const regDate = calendarDate ? formatDate(calendarDate) : textDate;
+            
+            const building = document.getElementById('adminBuilding').value;
+            const window = document.getElementById('adminWindow').value;
+            const dormBuilding = document.getElementById('adminDormBuilding').value;
+            const room = document.getElementById('adminRoom').value;
+            const bed = document.getElementById('adminBed').value;
+            
+            if (!admissionNo || !name) {
+                alert('Please fill in at least Admission Number and Name');
+                return;
+            }
+            
+            const student = {
+                admissionNumber: admissionNo,
+                studentId: studentId,
+                name: name,
+                gender: gender,
+                stream: stream,
+                registrationDate: regDate || 'October 23-24, 2025',
+                building: building,
+                roomORwindow: window,
+                dormBuilding: dormBuilding,
+                dormRoom: room,
+                dormBed: bed
+            };
+            
+            // Check if updating existing student
+            const existingIndex = studentData.findIndex(s => 
+                s.admissionNumber.replace(/\s+/g, '').toUpperCase() === 
+                admissionNo.replace(/\s+/g, '').toUpperCase()
+            );
+            
+            if (existingIndex >= 0) {
+                studentData[existingIndex] = student;
+            } else {
+                studentData.push(student);
+            }
+            
+            saveStudentData();
+            updateStudentTable();
+            updateDashboard();
+            clearStudentForm();
+            
+            alert('Student saved successfully!');
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return date.toLocaleDateString('en-US', options);
+        }
+
+        function editStudent(index) {
+            const student = studentData[index];
+            document.getElementById('adminAdmissionNo').value = student.admissionNumber;
+            document.getElementById('adminStudentId').value = student.studentId;
+            document.getElementById('adminStudentName').value = student.name;
+            document.getElementById('adminGender').value = student.gender;
+            document.getElementById('adminStream').value = student.stream;
+            document.getElementById('adminRegDate').value = student.registrationDate;
+            document.getElementById('adminBuilding').value = student.building;
+            document.getElementById('adminWindow').value = student.roomORwindow;
+            document.getElementById('adminDormBuilding').value = student.dormBuilding;
+            document.getElementById('adminRoom').value = student.dormRoom;
+            document.getElementById('adminBed').value = student.dormBed;
+            
+            showTab('studentManagement');
+        }
+
+        function deleteStudent(index) {
+            if (confirm('Are you sure you want to delete this student?')) {
+                studentData.splice(index, 1);
+                saveStudentData();
+                updateStudentTable();
+                updateDashboard();
+                alert('Student deleted successfully!');
+            }
+        }
+
+        function clearStudentForm() {
+            document.getElementById('adminAdmissionNo').value = '';
+            document.getElementById('adminStudentId').value = '';
+            document.getElementById('adminStudentName').value = '';
+            document.getElementById('adminGender').value = '';
+            document.getElementById('adminStream').value = '';
+            document.getElementById('adminRegDate').value = '';
+            document.getElementById('adminRegDateCalendar').value = '';
+            document.getElementById('adminBuilding').value = '';
+            document.getElementById('adminWindow').value = '';
+            document.getElementById('adminDormBuilding').value = '';
+            document.getElementById('adminRoom').value = '';
+            document.getElementById('adminBed').value = '';
+        }
+
+        function uploadCSV() {
+            const fileInput = document.getElementById('csvFile');
+            if (!fileInput.files[0]) {
+                alert('Please select a CSV file');
+                return;
+            }
+            
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                const csvText = e.target.result;
+                const lines = csvText.split('\n');
+                let newStudents = [];
+                let updated = 0;
+                let added = 0;
+                let errors = 0;
+                
+                for (let i = 1; i < lines.length; i++) {
+                    const line = lines[i].trim();
+                    if (line) {
+                        let fields;
+                        
+                        // Try tab delimiter first (since your data uses tabs)
+                        if (line.includes('\t')) {
+                            fields = line.split('\t');
+                        } else if (line.includes(',')) {
+                            fields = line.split(',');
+                        } else if (line.includes(';')) {
+                            fields = line.split(';');
+                        } else {
+                            fields = line.split(/\s+/);
+                        }
+                        
+                        if (fields.length >= 11) {
+                            const admissionNumber = fields[0] ? fields[0].trim() : '';
+                            
+                            if (!admissionNumber) {
+                                errors++;
+                                continue;
+                            }
+                            
+                            const student = {
+                                admissionNumber: admissionNumber,
+                                studentId: fields[1] ? fields[1].trim() : admissionNumber,
+                                name: fields[2] ? fields[2].trim() : 'Unknown',
+                                gender: fields[3] ? fields[3].trim() : 'Not specified',
+                                stream: fields[4] ? fields[4].trim() : 'Not specified',
+                                registrationDate: fields[5] ? fields[5].trim() : 'October 23-24, 2025',
+                                building: fields[6] ? fields[6].trim() : 'Main Registrar',
+                                roomORwindow: fields[7] ? fields[7].trim() : 'Window 1',
+                                dormBuilding: fields[8] ? fields[8].trim() : '',
+                                dormRoom: fields[9] ? fields[9].trim() : '',
+                                dormBed: fields[10] ? fields[10].trim() : ''
+                            };
+                            
+                            // Check if student already exists
+                            const existingIndex = studentData.findIndex(s => 
+                                s.admissionNumber.replace(/\s+/g, '').toUpperCase() === 
+                                student.admissionNumber.replace(/\s+/g, '').toUpperCase()
+                            );
+                            
+                            if (existingIndex >= 0) {
+                                // Update existing student
+                                studentData[existingIndex] = student;
+                                updated++;
+                            } else {
+                                // Add new student
+                                newStudents.push(student);
+                                added++;
+                            }
+                        } else {
+                            errors++;
+                        }
+                    }
+                }
+                
+                // Add new students to the array
+                studentData = studentData.concat(newStudents);
+                saveStudentData();
+                updateStudentTable();
+                updateDashboard();
+                
+                let message = `CSV Processing Complete!\n\n`;
+                message += `✓ Added: ${added} new students\n`;
+                message += `✓ Updated: ${updated} existing students\n`;
+                if (errors > 0) {
+                    message += `✗ Errors: ${errors} lines skipped\n`;
+                }
+                message += `\nTotal students in system: ${studentData.length}`;
+                
+                alert(message);
+                
+                // Clear the file input
+                fileInput.value = '';
+            };
+            
+            reader.onerror = function() {
+                alert('Error reading the CSV file. Please try again.');
+            };
+            
+            reader.readAsText(file);
+        }
+
+        function exportToCSV() {
+            let csvContent = "AdmissionNumber\tStudentID\tName\tGender\tStream\tRegistrationDate\tBuilding\tWindow\tDormBuilding\tRoom\tBed\n";
+            
+            studentData.forEach(student => {
+                const row = [
+                    student.admissionNumber,
+                    student.studentId,
+                    student.name,
+                    student.gender,
+                    student.stream,
+                    student.registrationDate,
+                    student.building,
+                    student.roomORwindow,
+                    student.dormBuilding,
+                    student.dormRoom,
+                    student.dormBed
+                ].join('\t');
+                
+                csvContent += row + '\n';
+            });
+            
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `student_data_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+            
+            alert('Student data exported successfully!');
+        }
+
+        function clearAllData() {
+            if (confirm('⚠️ WARNING: This will permanently delete ALL student data!\n\nThis action cannot be undone. Are you sure you want to continue?')) {
+                studentData = [];
+                saveStudentData();
+                updateStudentTable();
+                updateDashboard();
+                alert('All student data has been cleared!');
+            }
+        }
+
+        function generateReport(type) {
+            let reportHTML = '';
+            
+            if (type === 'gender') {
+                const maleCount = studentData.filter(s => s.gender === 'Male').length;
+                const femaleCount = studentData.filter(s => s.gender === 'Female').length;
+                const total = studentData.length;
+                
+                reportHTML = `
+                    <h4>Gender Distribution</h4>
+                    <p>Male Students: ${maleCount} (${((maleCount/total)*100).toFixed(1)}%)</p>
+                    <p>Female Students: ${femaleCount} (${((femaleCount/total)*100).toFixed(1)}%)</p>
+                    <p>Total Students: ${total}</p>
+                `;
+            } else if (type === 'stream') {
+                const naturalScience = studentData.filter(s => s.stream === 'Natural Science').length;
+                const socialScience = studentData.filter(s => s.stream === 'Social Science').length;
+                const total = studentData.length;
+                
+                reportHTML = `
+                    <h4>Stream Distribution</h4>
+                    <p>Natural Science: ${naturalScience} (${((naturalScience/total)*100).toFixed(1)}%)</p>
+                    <p>Social Science: ${socialScience} (${((socialScience/total)*100).toFixed(1)}%)</p>
+                    <p>Total Students: ${total}</p>
+                `;
+            }
+            
+            document.getElementById('reportContent').innerHTML = reportHTML;
+        }
+
+        // Debug function to check stored data
+        function debugStudentData() {
+            console.log('=== DEBUG: Student Data ===');
+            console.log('Total students:', studentData.length);
+            studentData.forEach((student, index) => {
+                console.log(`Student ${index + 1}:`, student);
+            });
+            console.log('=== END DEBUG ===');
+            
+            // Also show in alert for easy viewing
+            let debugInfo = `Total Students: ${studentData.length}\n\n`;
+            studentData.forEach((student, index) => {
+                debugInfo += `Student ${index + 1}:\n`;
+                debugInfo += `  Admission: ${student.admissionNumber}\n`;
+                debugInfo += `  Name: ${student.name}\n`;
+                debugInfo += `  Gender: ${student.gender}\n`;
+                debugInfo += `  Stream: ${student.stream}\n`;
+                debugInfo += `  Building: ${student.building}\n`;
+                debugInfo += `  Window: ${student.roomORwindow}\n\n`;
+            });
+            alert(debugInfo);
+        }
+
+        // ===== IMPROVED SEARCH FUNCTION =====
+        async function searchStudent() {
+            const input = document.getElementById('usernameInput').value.trim();
+            const resultDiv = document.getElementById('result');
+            const dormitoryInfo = document.getElementById('dormitory-info');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            const searchButton = document.getElementById('searchButton');
+            
+            // Clear previous results and hide dormitory info
+            resultDiv.innerHTML = '';
+            if (dormitoryInfo) {
+                dormitoryInfo.style.display = 'none';
+            }
+            
+            if (!input) {
+                resultDiv.innerHTML = `<p class="red">Please enter admission number to search.</p>`;
+                return;
+            }
+            
+            // Show loading indicator and disable button
+            loadingIndicator.style.display = 'block';
+            searchButton.disabled = true;
+            searchButton.textContent = 'Searching...';
+            
+            try {
+                // Force reload data from storage to ensure we have latest
+                loadStudentData();
+                
+                // Normalize the search input (remove spaces, convert to uppercase)
+                const searchInput = input.replace(/\s+/g, '').toUpperCase();
+                
+                // Search in local student data first (admin uploaded data)
+                const localStudent = studentData.find(s => {
+                    const studentAdmission = s.admissionNumber.replace(/\s+/g, '').toUpperCase();
+                    return studentAdmission === searchInput;
+                });
+                
+                if (localStudent) {
+                    displayStudentResult(localStudent);
+                } else {
+                    resultDiv.innerHTML = `<p class="red">No student found with admission number: ${input}</p>`;
+                }
+                
+            } catch (error) {
+                console.error('Error searching for student:', error);
+                resultDiv.innerHTML = `<p class="red">Error searching for student: ${error.message}</p>`;
+            } finally {
+                // Hide loading indicator and re-enable button
+                loadingIndicator.style.display = 'none';
+                searchButton.disabled = false;
+                searchButton.textContent = 'Search';
+            }
+        }
+
+        function displayStudentResult(student) {
+            const resultDiv = document.getElementById('result');
+            const dormitoryInfo = document.getElementById('dormitory-info');
+            
+            resultDiv.innerHTML = `
+                <div class="result-item"><span class="field-label">Student Name:</span> ${student.name}</div>
+                <div class="result-item"><span class="field-label">Student ID:</span> ${student.studentId}</div>
+                <div class="result-item"><span class="field-label">Gender:</span> ${student.gender}</div>
+                <div class="result-item"><span class="field-label">Stream:</span> ${student.stream}</div>
+                <div class="result-item"><span class="field-label">Registration Building:</span> ${student.building}</div>
+                <div class="result-item"><span class="field-label">Registration Window:</span> ${student.roomORwindow}</div>
+                <div class="result-item"><span class="field-label">Registration Date:</span> ${student.registrationDate}</div>
+            `;
+            
+            // Display dormitory information if available
+            if (student.dormBuilding && student.dormBuilding !== 'Not assigned' && dormitoryInfo) {
+                document.getElementById('dorm-building').textContent = student.dormBuilding;
+                document.getElementById('dorm-room').textContent = student.dormRoom;
+                document.getElementById('dorm-bed').textContent = student.dormBed;
+                dormitoryInfo.style.display = 'block';
+            }
+        }
+
+        // ===== YOUR EXISTING JAVASCRIPT FUNCTIONS =====
+        // Set current year for copyright
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('nav') && !event.target.closest('.mobile-menu-btn')) {
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // Navigation functions
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            navMenu.classList.remove('active');
+        }
+
+        function scrollToAbout() {
+            document.getElementById('siteFooter').scrollIntoView({ behavior: 'smooth' });
+            navMenu.classList.remove('active');
+        }
+
+        // Allow searching by pressing Enter key
+        document.getElementById('usernameInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                searchStudent();
+            }
+        });
+
+        // Auto-focus on the input field when page loads
+        window.addEventListener('load', function() {
+            document.getElementById('usernameInput').focus();
+            // Initialize admin system
+            loadStudentData();
+        });
+
+        // Close admin login modal when clicking outside
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('adminLoginModal');
+            if (event.target === modal) {
+                hideAdminLogin();
+            }
+        });
+    </script>
+</body>
+</html>
